@@ -1,0 +1,47 @@
+name: 🐛 버그 수정
+description: 테스트 중 발생한 문제를 추적하기 위해 사용합니다.
+title: "🐛 Bug: "
+labels: ["Bug", "QA"]
+body:
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: 📄 기대 동작
+      placeholder: 예) 이미 가입된 이메일로 회원가입을 요청하면 409 Conflict를 반환합니다.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: 📄 실제 동작
+      placeholder: 예) 이미 가입된 이메일로 회원가입을 요청하면 500 Internal Server Error를 반환합니다.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 🔍 재현 절차
+      placeholder: |
+        1. 테스트 계정으로 회원가입합니다.
+        2. 동일한 이메일로 회원가입 API를 다시 호출합니다.
+        3. 응답 상태 코드와 본문을 확인합니다.
+    validations:
+      required: false
+
+  - type: input
+    id: device
+    attributes:
+      label: 🛠 테스트 환경
+      placeholder: 예) 스테이징 환경에서 Postman으로 재현
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 🖼 스크린샷 또는 로그
+      placeholder: 예) 500 응답 본문, 요청 ID 또는 서버 오류 로그 첨부
+    validations:
+      required: false
